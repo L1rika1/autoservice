@@ -1,14 +1,22 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Автосервис</title>
+    <link rel="stylesheet" href="{% static 'booking/style.css' %}">
 </head>
 <body>
     <nav>
-        <a href="{% url 'booking_list' %}">Все записи</a> |
+        <a href="{% url 'home' %}">Главная</a>
+        <a href="{% url 'price_list' %}">Прайс-лист</a>
+        <a href="{% url 'booking_list' %}">Все записи</a>
         <a href="{% url 'booking_create' %}">Новая запись</a>
+        <a href="{% url 'contacts' %}">Контакты</a>
     </nav>
-    {% block content %}{% endblock %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>

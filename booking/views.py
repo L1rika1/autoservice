@@ -1,6 +1,19 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Booking
+from .models import Booking, Service
 from .forms import BookingForm
+
+
+def home(request):
+    return render(request, 'booking/home.html')
+
+
+def price_list(request):
+    services = Service.objects.order_by('name')
+    return render(request, 'booking/price_list.html', {'services': services})
+
+
+def contacts(request):
+    return render(request, 'booking/contacts.html')
 
 
 def booking_list(request):
@@ -14,7 +27,8 @@ def booking_detail(request, pk):
 
 
 def booking_create(request):
-    form = BookingForm(request.POST or None)
+    initial = {'service': request.GET.get('service')}
+    form = BookingForm(request.POST or None, initial=initial)
     if form.is_valid():
         booking = form.save()
         return redirect('booking_detail', pk=booking.pk)

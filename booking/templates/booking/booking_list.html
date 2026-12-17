@@ -5,7 +5,8 @@
 <ul>
     {% for booking in bookings %}
         <li>
-            <a href="{% url 'booking_detail' booking.pk %}">{{ booking }}</a>
+            <a href="{% url 'booking_detail' booking.pk %}">{{ booking }}</a><br>
+            {{ booking.date_time|date:"d.m.Y H:i" }}, {{ booking.service }}
         </li>
     {% empty %}
         <li>Записей пока нет</li>

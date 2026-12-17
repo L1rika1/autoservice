@@ -1,0 +1,15 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+<h1>Прайс-лист</h1>
+<ul>
+    {% for service in services %}
+        <li>
+            <p><strong>{{ service.name }}</strong>: {{ service.price }} €</p>
+            <a class="btn" href="{% url 'booking_create' %}?service={{ service.pk }}">Записаться</a>
+        </li>
+    {% empty %}
+        <li>Услуг пока нет</li>
+    {% endfor %}
+</ul>
+{% endblock %}
