@@ -7,4 +7,7 @@
 <p>Дата и время: {{ booking.date_time|date:"d.m.Y H:i" }}</p>
 <p>Услуга: {{ booking.service.name }}</p>
 <p>Цена: {{ booking.service.price }}</p>
+
+<a href="{% url 'booking_update' booking.pk %}">Изменить</a> |
+<a href="{% url 'booking_delete' booking.pk %}">Удалить</a>
 {% endblock %}

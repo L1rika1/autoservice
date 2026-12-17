@@ -5,7 +5,10 @@
     <title>Автосервис</title>
 </head>
 <body>
-    <nav><a href="{% url 'booking_list' %}">Все записи</a></nav>
+    <nav>
+        <a href="{% url 'booking_list' %}">Все записи</a> |
+        <a href="{% url 'booking_create' %}">Новая запись</a>
+    </nav>
     {% block content %}{% endblock %}
 </body>
 </html>
