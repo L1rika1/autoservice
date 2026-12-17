@@ -1,0 +1,10 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+<h1>{{ booking.client_name }}</h1>
+<p>Телефон: {{ booking.phone }}</p>
+<p>Автомобиль: {{ booking.car }}</p>
+<p>Дата и время: {{ booking.date_time|date:"d.m.Y H:i" }}</p>
+<p>Услуга: {{ booking.service.name }}</p>
+<p>Цена: {{ booking.service.price }}</p>
+{% endblock %}
