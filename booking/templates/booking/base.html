@@ -16,6 +16,11 @@
         <a href="{% url 'contacts' %}">Контакты</a>
     </nav>
     <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 </body>
